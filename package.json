@@ -1,0 +1,9 @@
+{
+  "name": "trading-bots-marketplace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Trading Bots Marketplace: single-file Node app, no dependencies",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
