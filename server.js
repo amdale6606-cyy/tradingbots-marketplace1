@@ -168,7 +168,7 @@ function client() {
   const liked = new Set(ls.get("liked", [])), following = new Set(ls.get("fol", []));
   let plans = ls.get("plans", []), mine = ls.get("mine", []);
   const ex = { f: "All", s: "hype", q: "", n: 24 };
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&", "<": "&lt;", ">": "&gt;", '"': """, "'": "'" }[c]));
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const api = (m, p, b) => fetch(p, { method: m, headers: { "Content-Type": "application/json", "X-Session-Id": sid }, body: b ? JSON.stringify(b) : undefined }).then(r => r.json().then(j => { if (!r.ok) throw new Error(j.error || "Request failed"); return j; }));
   const fmtN = n => n >= 1e3 ? (n / 1e3).toFixed(n >= 1e4 ? 0 : 1).replace(".0", "") + "k" : "" + n;
   const ago = t => { const s = (Date.now() - t) / 1e3; if (s < 45) return "just now"; if (s < 3600) return Math.round(s / 60) + "m ago"; if (s < 86400) return Math.round(s / 3600) + "h ago"; if (s < 2592000) return Math.round(s / 86400) + "d ago"; return Math.round(s / 2592000) + "mo ago"; };
